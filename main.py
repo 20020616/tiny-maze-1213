@@ -17,7 +17,7 @@ for value in os.listdir('/input'):
         queue = deque([start])
         while queue:
             node = queue.popleft()
-            for nxt in node + 1, node - 1, node - file - 1, node + file + 1:
+            for nxt in node + 1, node - 1, node + file + 1, node - file - 1:
                 if rows[nxt] == "." and dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
